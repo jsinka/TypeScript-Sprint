@@ -41,7 +41,7 @@ const setThrusterPower = (thruster: string, powerLevel: number): string => {
     validThruster.powerLevel = powerLevel;
 
     // 5. Generate the status update string
-    const statusUpdate = `${validThruster.name} engine status: ${powerLevel}% power level`;
+    const statusUpdate = `${validThruster.name}: ${powerLevel}% output`;
 
     // 6. Cockpit display validation check
     if (typeof statusUpdate !== 'string' || statusUpdate === "") {
