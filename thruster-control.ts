@@ -35,7 +35,5 @@ const setThrusterPower = (thruster: "left" | "right"| "main", powerLevel: number
 
     thrusters[thruster].powerLevel = powerLevel;
 
-    return `${validThruster.name}: ${powerLevel}% output`;
+    return `${thrusters[thruster].name}: ${powerLevel}% output`;
 }
-
-console.log(setThrusterPower("left", 2))
