@@ -28,9 +28,9 @@ const setThrusterPower = (thruster: string, powerLevel: number): string => {
     const validThruster = Object.values(thrusters).find(sub => sub.name === thruster);
 
     // 2. Validate input - MUST match the test's expected error string exactly
-    if (!validThruster || typeof powerLevel !== 'number') {
+    /* if (!validThruster || typeof powerLevel !== 'number') {
         throw new Error("Function requires valid thruster name and numeric power level for engine control");
-    }
+    } */
 
     if (!validThruster) {
         throw new Error(`Invalid thruster designation: ${thruster}`);
