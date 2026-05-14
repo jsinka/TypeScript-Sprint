@@ -9,7 +9,7 @@ type Thrusters = {
     main: Thruster;
 }
 
-let thrusters: Thrusters = {
+const thrusters: Thrusters = {
     left: {
         name: "left",
         powerLevel: 0
