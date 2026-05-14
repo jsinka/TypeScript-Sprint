@@ -1,4 +1,10 @@
-const waypoints: Object[] = [];
+interface Waypoint {
+    x: number;
+    y: number;
+    z: number
+}
+
+const waypoints: Waypoint[] = [];
 
 const waypoint1 = {
     x: 0,
