@@ -1,3 +1,3 @@
 let fuelLevel: number;
-let enginesActive: boolean;
+let enginesActive: boolean = true;
 const spaceshipName: string = "Ship name";
