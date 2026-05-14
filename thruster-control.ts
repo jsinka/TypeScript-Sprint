@@ -11,28 +11,28 @@ type Thrusters = {
 
 let thrusters: Thrusters = {
     left: {
-        name: "Left Thruster",
+        name: "left",
         powerLevel: 0
     },
     right: {
-        name: "Right Thruster",
+        name: "right",
         powerLevel: 0
     },
     main: {
-        name: "Main Thruster",
+        name: "main",
         powerLevel: 0
     }
 }
 
-const setThrusterPower = (thruster: keyof Thrusters, powerLevel: number): string => {
-    if (Object.values(thrusters).some(motors => motors.name != thruster)) {
+const setThrusterPower = (thruster: string, powerLevel: number): string => {
+    const validThruster = Object.values(thrusters).find(sub => sub.name === thruster);
+    if (!validThruster) {
         throw new Error(`Invalid thruster designation: ${thruster}`);
-    }
-    else if (Object.values(thrusters).some(motors => motors.powerLevel !== Math.min(Math.max( motors.powerLevel, 0)), 100)) {
+    } else if (powerLevel < 0 || powerLevel > 100) {
         throw new Error("Power level out of acceptable range (0-100)");
     }
 
-    thrusters[thruster].powerLevel = powerLevel;
+    validThruster.powerLevel = powerLevel;
 
-    return `${thrusters[thruster].name}: ${powerLevel}% output`;
+    return `${validThruster.name}: ${powerLevel}% output`;
 }
