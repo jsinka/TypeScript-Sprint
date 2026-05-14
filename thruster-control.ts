@@ -24,13 +24,8 @@ let thrusters: Thrusters = {
     }
 }
 
-const setThrusterPower = (thruster: string, powerLevel: number): string => {
+const setThrusterPower = (thruster: "left" | "right"| "main", powerLevel: number): string => {
     const validThruster = Object.values(thrusters).find(sub => sub.name === thruster);
-
-    // 2. Validate input - MUST match the test's expected error string exactly
-    /* if (!validThruster || typeof powerLevel !== 'number') {
-        throw new Error("Function requires valid thruster name and numeric power level for engine control");
-    } */
 
     if (!validThruster) {
         throw new Error(`Invalid thruster designation: ${thruster}`);
@@ -38,15 +33,9 @@ const setThrusterPower = (thruster: string, powerLevel: number): string => {
         throw new Error("Power level out of acceptable range (0-100)");
     }
 
-    validThruster.powerLevel = powerLevel;
+    thrusters[thruster].powerLevel = powerLevel;
 
-    // 5. Generate the status update string
-    const statusUpdate = `${validThruster.name}: ${powerLevel}% output`;
-
-    // 6. Cockpit display validation check
-    if (typeof statusUpdate !== 'string' || statusUpdate === "") {
-        throw new Error("Must return readable status updates for cockpit display");
-    }
-
-    return statusUpdate;
+    return `${validThruster.name}: ${powerLevel}% output`;
 }
+
+console.log(setThrusterPower("left", 2))
