@@ -24,9 +24,9 @@ let thrusters: Thrusters = {
     }
 }
 
-const setThrusterPower = (thruster: "left" | "right"| "main", powerLevel: number): string => {
+const setThrusterPower = (thruster: "left" | "right" | "main", powerLevel: number): string => {
 
-    if (thruster !== "left" && thruster !== "right" && thruster !== "main") {
+    if (!thrusters[thruster]) {
         throw new Error(`Invalid thruster designation: ${thruster}`);
     } else if (powerLevel < 0 || powerLevel > 100) {
         throw new Error("Power level out of acceptable range (0-100)");
