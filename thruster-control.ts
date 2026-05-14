@@ -25,9 +25,8 @@ let thrusters: Thrusters = {
 }
 
 const setThrusterPower = (thruster: "left" | "right"| "main", powerLevel: number): string => {
-    const validThruster = Object.values(thrusters).find(sub => sub.name === thruster);
 
-    if (!validThruster) {
+    if (thruster !== "left" && thruster !== "right" && thruster !== "main") {
         throw new Error(`Invalid thruster designation: ${thruster}`);
     } else if (powerLevel < 0 || powerLevel > 100) {
         throw new Error("Power level out of acceptable range (0-100)");
