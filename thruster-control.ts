@@ -24,12 +24,12 @@ const thrusters: Thrusters = {
     }
 }
 
-const setThrusterPower = (thruster: "left" | "right" | "main", powerLevel: number): string => {
+function setThrusterPower(thruster: "left" | "right" | "main", powerLevel: number): string {
 
     if (!thrusters[thruster]) {
         throw new Error(`Invalid thruster designation: ${thruster}`);
     }
-    
+
     if (powerLevel < 0 || powerLevel > 100) {
         throw new Error("Power level out of acceptable range (0-100)");
     }
