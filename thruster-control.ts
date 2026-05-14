@@ -1,12 +1,12 @@
 type Thruster = {
     name: string;
-    powerLevel: number
+    powerLevel: number;
 }
 
 type Thrusters = {
     left: Thruster;
     right: Thruster;
-    main: Thruster
+    main: Thruster;
 }
 
 let thrusters: Thrusters = {
