@@ -1,4 +1,4 @@
-const crewMember1: Object = {
+const crewMember1 = {
     name: "Jörgen",
     role: "Captain",
     id: 1
