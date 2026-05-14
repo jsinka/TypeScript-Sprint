@@ -1,3 +1,1 @@
-let systemStatus: [string, boolean, number];
-
-systemStatus = ["Navigation", true, 2];
+let systemStatus: [string, boolean, number] = ["Navigation", true, 2];
