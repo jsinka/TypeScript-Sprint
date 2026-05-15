@@ -27,6 +27,6 @@ fuelButton.addEventListener('click', (event: MouseEvent) => {
     if (!validValue) {
         message.textContent = "Invalid fuel input. Please enter a number between 0 and 100.";
     } else {
-        message.textContent = `"Fuel level set to: ${fuelInput}"`;
+        message.textContent = `"Fuel level set to: ${fuelInput.textContent}"`;
     }
 })
