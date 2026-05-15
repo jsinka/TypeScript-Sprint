@@ -1,3 +1,8 @@
 function getFirstItem<Type>(arr: Array<Type>): Type {
-    return arr[0];
+    if (arr.length !== 0) {
+        return arr[0];
+    }
+    else {
+        return undefined as Type;
+    }
 }
