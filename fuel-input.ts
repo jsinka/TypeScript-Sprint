@@ -6,22 +6,14 @@ const message = document.querySelector('#message') as HTMLParagraphElement;
 fuelButton.addEventListener('click', (event: MouseEvent) => {
     let validValue = true;
     const fuelValue = fuelInput.textContent;
-    let fuelValueAsNumber;
-    if (typeof fuelValue === 'string') {
-        if (!isNaN(Number(fuelValue))) {
-            fuelValueAsNumber = Number(fuelValue);
-            if (fuelValueAsNumber < 0 || fuelValueAsNumber > 100) {
-                validValue = false;
-            }
-        }
-        else {
+    let fuelValueAsNumber = Number(fuelValue);
+    if (!isNaN(fuelValueAsNumber)) {
+        if (fuelValueAsNumber < 0 || fuelValueAsNumber > 100) {
             validValue = false;
         }
     }
-    else if (typeof fuelValue === 'number') {
-        if (fuelValue < 0 || fuelValue > 100) {
-            validValue = false;
-        }
+    else {
+        validValue = false;
     }
 
     if (!validValue) {
