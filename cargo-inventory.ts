@@ -1,3 +1,3 @@
-function getFirstItem<Type>(arr: Type[]): Type {
+function getFirstItem<T>(arr: T[]): T {
     return arr[0];
 }
