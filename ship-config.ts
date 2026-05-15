@@ -5,8 +5,8 @@ interface ShipConfig {
 }
 
 type PartialShipConfig = Partial<ShipConfig>;
-type ReadOnlyShipConfig = Readonly<ShipConfig>;
+type ReadonlyShipConfig = Readonly<ShipConfig>;
 
 const initialConfig: ShipConfig = { engineType: "main", maxSpeed: 100, shieldCapacity: 50 };
 const configUpdate: PartialShipConfig = { engineType: "secondary"};
-const readOnlyConfig: ReadOnlyShipConfig = initialConfig;
+const readOnlyConfig: ReadonlyShipConfig = initialConfig;
