@@ -1,11 +1,12 @@
 const form = document.querySelector('#fuelForm') as HTMLFormElement;
-const fuelInput = document.querySelector('#fuelInput') as HTMLInputElement;
+const fuelInput = form.elements.namedItem('fuelInput') as HTMLInputElement;
 const message = document.querySelector('#message') as HTMLParagraphElement;
 
 const fuelButton = form.elements.namedItem('submitFuel') as HTMLButtonElement;
 
 if (fuelButton) {
     fuelButton.addEventListener('click', (event: MouseEvent) => {
+        event.preventDefault;
         let validValue = true;
         const fuelValue = fuelInput.textContent;
         let fuelValueAsNumber = Number(fuelValue);
