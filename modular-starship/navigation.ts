@@ -1,6 +1,6 @@
 import { NavSystem } from "./types";
 
-class Navigation implements NavSystem {
+export class Navigation implements NavSystem {
     x: number;
     y: number;
     z: number;

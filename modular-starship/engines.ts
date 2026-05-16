@@ -1,6 +1,6 @@
 import { EngineSystem } from "./types";
 
-class Engines implements EngineSystem {
+export class Engines implements EngineSystem {
     powerLevel: number;
   constructor(powerLevel: number) {
     this.powerLevel = powerLevel;
