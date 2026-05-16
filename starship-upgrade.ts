@@ -1,5 +1,10 @@
 class System {
-  constructor(public name: string, public status: string) {}
+    name: string;
+    status: string;
+  constructor(name: string, status: string) {
+    this.name = name;
+    this.status = status;
+  }
 
   activate(): void {
     console.log(this.name + " system activated!");
@@ -8,8 +13,12 @@ class System {
 }
 
 class Engine extends System {
-  constructor(name: string, status: string, public powerOutput: number, private engineEfficiency: number) {
+    public powerOutput: number;
+    private engineEfficiency: number;
+  constructor(name: string, status: string, powerOutput: number, engineEfficiency: number) {
     super(name, status);
+    this.powerOutput = powerOutput;
+    this.engineEfficiency = engineEfficiency;
   }
 
   increasePower(): void {
@@ -27,8 +36,10 @@ class Engine extends System {
 }
 
 class Shield extends System {
-  constructor(name: string, status: string, public capacity: number, protected shieldModulatorFrequency: number) {
+    protected shieldModulatorFrequency: number;
+  constructor(name: string, status: string, public capacity: number, shieldModulatorFrequency: number) {
     super(name, status);
+    this.shieldModulatorFrequency = shieldModulatorFrequency;
   }
 
   engageShields(): void {
@@ -37,7 +48,7 @@ class Shield extends System {
 }
 
 class SuperShield extends Shield {
-    constructor(name: string, status: string, public capacity: number, protected shieldModulatorFrequency: number) {
+    constructor(name: string, status: string, capacity: number, shieldModulatorFrequency: number) {
         super(name, status, capacity, shieldModulatorFrequency)
     }
 
