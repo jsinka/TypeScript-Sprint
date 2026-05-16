@@ -1,0 +1,55 @@
+class System {
+  constructor(public name: string, public status: string) {}
+
+  activate(): void {
+    console.log(this.name + " system activated!");
+    this.status = "active";
+  }
+}
+
+class Engine extends System {
+  constructor(name: string, status: string, public powerOutput: number, private engineEfficiency: number) {
+    super(name, status);
+  }
+
+  increasePower(): void {
+    console.log("Increasing engine power! Current output: " + this.powerOutput);
+    this.powerOutput += 10;
+  }
+
+  getEngineEfficiency(): number {
+    return this.engineEfficiency;
+  }
+
+  setEngineEfficiency(newEfficiency: number): void {
+    this.engineEfficiency = newEfficiency;
+  }
+}
+
+class Shield extends System {
+  constructor(name: string, status: string, public capacity: number, protected shieldModulatorFrequency: number) {
+    super(name, status);
+  }
+
+  engageShields(): void {
+    console.log("Shields engaged! Capacity: " + this.capacity);
+  }
+}
+
+class SuperShield extends Shield {
+    constructor(name: string, status: string, public capacity: number, protected shieldModulatorFrequency: number) {
+        super(name, status, capacity, shieldModulatorFrequency)
+    }
+
+    logShieldFrequency(): void {
+        console.log(`Current frequency: ${this.shieldModulatorFrequency}`);
+    }
+}
+
+const engine = new Engine("Main Engine", "standby", 100, 0.8);
+engine.activate();
+engine.increasePower();
+
+const shield = new Shield("Deflector Shield", "inactive", 500, 3.14);
+shield.activate();
+shield.engageShields();
