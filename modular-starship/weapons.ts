@@ -1,7 +1,10 @@
 import { WeaponSystem } from "./types";
 
-export class Weapons implements WeaponSystem {
-  constructor(public target: string | null) {}
+export default class Weapons implements WeaponSystem {
+    target: string | null;
+  constructor(target: string | null) {
+    this.target = target;
+  }
 
   lockTarget(target: string | null): void {
     this.target = target;
