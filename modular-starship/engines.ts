@@ -6,7 +6,7 @@ class Engines implements EngineSystem {
     this.powerLevel = powerLevel;
   }
 
-  setPower(powerLevel: number) {
+  setPower(powerLevel: number): void {
     this.powerLevel = powerLevel;
     console.log("Engine power set to:", this.powerLevel);
   }

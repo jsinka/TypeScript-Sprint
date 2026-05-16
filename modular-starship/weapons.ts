@@ -6,11 +6,11 @@ class Weapons implements WeaponSystem {
     this.target = target;
   }
 
-  lockTarget(target: string | null) {
+  lockTarget(target: string | null): void {
     this.target = target;
     console.log("Target locked:", this.target);
   }
-  fire() {
+  fire(): void {
     console.log("Fire!");
   }
 }

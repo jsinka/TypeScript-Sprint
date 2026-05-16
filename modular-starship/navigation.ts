@@ -11,7 +11,7 @@ class Navigation implements NavSystem {
     this.z = z;
   }
 
-  setCourse(x: number, y: number, z: number) {
+  setCourse(x: number, y: number, z: number): void {
     this.x = x;
     this.y = y;
     this.z = z;
