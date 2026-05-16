@@ -1,7 +1,7 @@
 export interface NavSystem {
     x: number;
     y: number;
-    z: Number
+    z: number
 }
 
 export interface EngineSystem { powerLevel: number }
