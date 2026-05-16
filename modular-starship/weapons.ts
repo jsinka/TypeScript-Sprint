@@ -1,6 +1,6 @@
 import { WeaponSystem } from "./types";
 
-export default class Weapons implements WeaponSystem {
+export class Weapons implements WeaponSystem {
     target: string | null;
   constructor(target: string | null) {
     this.target = target;
