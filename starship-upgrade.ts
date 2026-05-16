@@ -37,8 +37,10 @@ class Engine extends System {
 
 class Shield extends System {
     protected shieldModulatorFrequency: number;
-  constructor(name: string, status: string, public capacity: number, shieldModulatorFrequency: number) {
+    public capacity: number;
+  constructor(name: string, status: string, capacity: number, shieldModulatorFrequency: number) {
     super(name, status);
+    this.capacity = capacity;
     this.shieldModulatorFrequency = shieldModulatorFrequency;
   }
 
