@@ -1,12 +1,12 @@
 import { WeaponSystem } from "./types";
 
 export class Weapons implements WeaponSystem {
-    target: string | null;
-  constructor(target: string | null) {
+    target: string;
+  constructor(target: string) {
     this.target = target;
   }
 
-  lockTarget(target: string | null): void {
+  lockTarget(target: string): void {
     this.target = target;
     console.log("Target locked:", this.target);
   }

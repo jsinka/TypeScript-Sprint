@@ -13,8 +13,8 @@ export interface EngineSystem {
 }
 
 export interface WeaponSystem {
-    target: string | null;
+    target: string;
 
-    lockTarget(target: string | null): void;
+    lockTarget(target: string): void;
     fire(): void;
 }
