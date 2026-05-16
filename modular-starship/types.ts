@@ -1,7 +1,7 @@
 export interface NavSystem {
     x: number;
     y: number;
-    z: number
+    z: number;
 
     setCourse(x: number, y: number, z: number): void;
 }
@@ -13,8 +13,8 @@ export interface EngineSystem {
 }
 
 export interface WeaponSystem {
-    target: string;
+    target: string | null;
 
-    lockTarget(target: string): void;
+    lockTarget(target: string | null): void;
     fire(): void;
 }
